@@ -282,9 +282,15 @@ body:is([data-page="home"], .cover-collection) .topbar :focus-visible {
 
 .choices {
   padding: clamp(3rem, 8vh, 6rem) max(1.15rem, calc((100% - 67rem) / 2)) clamp(4rem, 9vh, 7rem);
-  border-top: 1px solid #f7d1f32b;
   background: var(--cover-bg);
   color: var(--cover-accent);
+}
+
+#choices:focus { outline: none; }
+
+#choices:focus-visible .choices-heading {
+  text-decoration: underline;
+  text-underline-offset: .28em;
 }
 
 .choices-heading {
