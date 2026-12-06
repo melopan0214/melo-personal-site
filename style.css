@@ -226,6 +226,14 @@ html[lang="ja"] .welcome-title [data-home-copy="welcomeSecond"] {
   transform: translateX(.125em);
 }
 
+html[lang="zh-Hans"] .welcome-title [data-home-copy="welcomeFirst"] {
+  transform: translateX(.043em);
+}
+
+html[lang="zh-Hans"] .welcome-title [data-home-copy="welcomeSecond"] {
+  transform: translateX(.294em);
+}
+
 .page-companion {
   position: absolute;
   inset-inline-end: 0;
@@ -307,6 +315,7 @@ html[lang="ja"] .welcome-title [data-home-copy="welcomeSecond"] {
   color: #f5dbf4;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   font-weight: 500;
+  text-align: center;
 }
 
 .choice-list {
@@ -338,6 +347,7 @@ html[lang="ja"] .welcome-title [data-home-copy="welcomeSecond"] {
   display: block;
   overflow: clip;
   font: 400 clamp(1.65rem, 8.5vw, 7rem) / 1.25 var(--cover-font);
+  text-align: center;
 }
 
 .choices.has-scroll-stage {
@@ -458,6 +468,7 @@ html[lang="ja"] .welcome-title [data-home-copy="welcomeSecond"] {
 .entry-section h2 {
   color: var(--violet);
   font: 400 clamp(1.5rem, 4vw, 2.35rem) / 1.35 var(--cover-font);
+  text-align: center;
 }
 
 .entry-section p { line-height: 2; overflow-wrap: anywhere; }
@@ -485,17 +496,24 @@ html[lang="ja"] .welcome-title [data-home-copy="welcomeSecond"] {
 }
 
 .inner-heading:has(> .page-companion) {
+  --heading-gutter: calc(var(--companion-width) + .75rem);
   position: relative;
   min-block-size: calc(var(--companion-width) * 5 / 3 + 1.5rem);
-  padding-inline-end: calc(var(--companion-width) + .75rem);
 }
 
 .inner-heading h1 {
   margin: .9rem 0 .7rem;
+  margin-inline: var(--heading-gutter, 0px);
   color: #5e4380;
   font: 400 clamp(2.2rem, 7vw, 5.8rem) / 1.2 var(--cover-font);
   letter-spacing: -.045em;
   overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.inner-heading > .sample {
+  display: table;
+  margin: 1rem auto 0;
 }
 
 .text-link {
@@ -538,7 +556,14 @@ time { color: var(--quiet); font-size: 1rem; font-variant-numeric: tabular-nums;
 .entry { max-width: 58rem; }
 .entry .photo-frame { width: min(100%, 45rem); margin: 2rem auto; }
 .entry .photo-frame.portrait { max-width: 26rem; }
-.entry-meta { display: flex; align-items: center; gap: .85rem; }
+.entry-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-inline: var(--heading-gutter, 0px);
+}
 .entry-copy { width: min(100%, 39rem); margin: 0 auto; }
 
 .entry-section { padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
@@ -560,12 +585,9 @@ time { color: var(--quiet); font-size: 1rem; font-variant-numeric: tabular-nums;
   font: 400 clamp(2.1rem, 8vw, 7rem) / 1.16 var(--cover-font);
   font-synthesis: none;
   letter-spacing: 0;
-  text-align: center;
 }
 
 .cover-collection .inner-heading .sample {
-  display: table;
-  margin: 1rem auto 0;
   border-color: var(--line);
   background: transparent;
   color: #f5dbf4;
@@ -579,6 +601,7 @@ time { color: var(--quiet); font-size: 1rem; font-variant-numeric: tabular-nums;
 .diary-instructions,
 .diary-reading .diary-subtitle {
   margin-top: .75rem;
+  margin-inline: var(--heading-gutter, 0px);
   color: #f1c8eb;
   text-align: center;
 }
@@ -760,6 +783,25 @@ time { color: var(--quiet); font-size: 1rem; font-variant-numeric: tabular-nums;
   .album-grid li { width: 92%; }
   .album-grid li:nth-child(even) { width: 75%; margin-top: 0; justify-self: end; }
   .diary-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 42rem) {
+  .inner-heading:has(> .page-companion) {
+    --heading-gutter: 0px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .inner-heading > .text-link { justify-self: start; }
+
+  .inner-heading > .page-companion {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 2;
+  }
+
+  .inner-heading > :not(.text-link, .page-companion) { grid-column: 1 / -1; }
 }
 
 @media (min-width: 38rem) and (max-height: 40rem) {
