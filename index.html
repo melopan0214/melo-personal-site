@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf9f7">
+  <title>めろの個人サイト</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./content.js" defer></script>
+  <script src="./motion/final/timeline.js" defer></script>
+  <script src="./motion/final/companion.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./choices-motion.js" defer></script>
+  <script src="./starfield.js" defer></script>
+</head>
+<body data-page="home">
+  <div id="app"></div>
+  <main id="main" tabindex="-1">
+    <section class="hero welcome-cover" aria-labelledby="welcome-title">
+      <h1 class="welcome-title" id="welcome-title"><span data-home-copy="welcomeFirst">ここに来てくれて、</span><span data-home-copy="welcomeSecond">ありがとう。</span></h1>
+      <a class="scroll-cue" href="#choices" data-home-copy="scroll">下へスクロール</a>
+    </section>
+    <section class="choices" id="choices" tabindex="-1" aria-labelledby="choices-title">
+      <div class="choice-stage">
+        <h2 class="choices-heading" id="choices-title" data-home-copy="choose">どこから読む？</h2>
+        <a class="choice-feature" hidden></a>
+        <ul class="choice-list">
+          <li>
+            <a class="choice-link" data-topic="diary" href="./album/index.html?topic=diary">
+              <span class="choice-title"><span data-home-copy="diary">日記</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="choice-link" data-topic="message" href="./album/index.html?topic=message">
+              <span class="choice-title"><span data-home-copy="message">伝えたいこと</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="choice-link" data-topic="making" href="./album/index.html?topic=making">
+              <span class="choice-title"><span data-home-copy="making">このサイトの作り方</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
