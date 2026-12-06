@@ -217,6 +217,15 @@ body:is([data-page="home"], .cover-collection) .topbar :focus-visible {
   white-space: nowrap;
 }
 
+/* Center DenkiChip's visible glyphs, including the extra space after punctuation. */
+html[lang="ja"] .welcome-title [data-home-copy="welcomeFirst"] {
+  transform: translateX(.166667em);
+}
+
+html[lang="ja"] .welcome-title [data-home-copy="welcomeSecond"] {
+  transform: translateX(.125em);
+}
+
 .page-companion {
   position: absolute;
   inset-inline-end: 0;
@@ -761,7 +770,7 @@ time { color: var(--quiet); font-size: 1rem; font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 38rem) and (max-width: 150rem) {
-  html[lang="zh-Hans"] .welcome-cover .welcome-title {
+  .welcome-cover .welcome-title {
     /* Reserve equal gutters so the portrait never shifts the title off center. */
     --cover-title-width: calc(100vw - 2 * (var(--cover-companion-width) + var(--companion-inset) + 1.25rem));
     font-size: min(clamp(1.5rem, 11.5vw, 12rem), var(--cover-title-width) / 7.55);
